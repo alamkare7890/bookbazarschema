@@ -1,4 +1,3 @@
-import { kMaxLength } from "buffer";
 import mongoose  from "mongoose";
 
 const bookSchema = new mongoose.Schema({
@@ -7,8 +6,9 @@ const bookSchema = new mongoose.Schema({
       require: true
     },
     author: {
-      type: String,
-      require: true,
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Author',
+      required: true
     }, 
     publishedYear: {
       type: Number
@@ -20,6 +20,10 @@ const bookSchema = new mongoose.Schema({
     },
     pages: {
       type: Number
+    },
+    price:{ 
+      type: Number, 
+      required: true 
     }
   }, 
   {timestamps}
