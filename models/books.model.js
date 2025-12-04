@@ -29,4 +29,4 @@ const bookSchema = new mongoose.Schema({
   {timestamps}
 )
 
-export const Books = mongoose.model("Books", bookSchema)
+export const Book = mongoose.model("Book", bookSchema)

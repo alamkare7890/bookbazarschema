@@ -3,8 +3,11 @@ const mongoose = require('mongoose');
 const authorSchema = new mongoose.Schema({
   authorName: {
     type: String,
-    required: true,
-    trim: true
+    required: true
+  },
+  profileImage: {
+    type: String,
+    required: true
   },
   bio: {
     type: String,
@@ -14,15 +17,9 @@ const authorSchema = new mongoose.Schema({
     type: Number,
     min: 2
   },  
-  email: {
-    type: String,
-    unique: true,
-    required: true,
-    lowercase: true
-  },
-  books: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Books',    
+  writtenByAuthors: {
+    type: [mongoose.Schema.Types.ObjectId],
+    ref: 'Book'
   }
 
 }, {timestamps});
