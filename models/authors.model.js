@@ -1,4 +1,5 @@
-const mongoose = require('mongoose');
+import mongoose  from "mongoose";
+
 
 const authorSchema = new mongoose.Schema({
   authorName: {
@@ -24,4 +25,4 @@ const authorSchema = new mongoose.Schema({
 
 }, {timestamps});
 
-module.exports = mongoose.model('Author', authorSchema);
+export const Author = mongoose.model('Author', authorSchema);

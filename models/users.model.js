@@ -1,4 +1,3 @@
-import { kMaxLength } from "buffer";
 import mongoose  from "mongoose";
 
 const userSchema = new mongoose.Schema({
@@ -17,7 +16,7 @@ const userSchema = new mongoose.Schema({
     }, 
     role:{
       type: String,
-      enum: ["USER", "ADMIN", "PUBLISHER", "AUTHOR", "MANAGER"],
+      enum: ["USER", "ADMIN", "PUBLISHER"],
     },
     password: {
       type: String,
@@ -28,4 +27,4 @@ const userSchema = new mongoose.Schema({
   {timestamps}
 )
 
-export const Users = mongoose.model("Users", userSchema)
+export const User = mongoose.model("User", userSchema)

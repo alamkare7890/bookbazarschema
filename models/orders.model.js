@@ -3,14 +3,14 @@ import mongoose  from "mongoose";
 const orderSchema = new mongoose.Schema({
     users: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Users",
+      ref: "User",
       required: true,
     },
     orderItems: [
       {
         product: {
           type: mongoose.Schema.Types.ObjectId,
-          ref: "Books",
+          ref: "Book",
           required: true,
         },
         qty: { type: Number, required: true }
@@ -52,4 +52,4 @@ const orderSchema = new mongoose.Schema({
   {timestamps}
 )
   
-export const Orders = mongoose.model("Orders", orderSchema)
+export const Order = mongoose.model("Order", orderSchema)
