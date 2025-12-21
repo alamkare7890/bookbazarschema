@@ -49,7 +49,8 @@ const orderSchema = new mongoose.Schema({
       phone: { type: String, required: true },
     },
   },
-  {timestamps}
+  {timestamps: true}
 )
   
-export const Order = mongoose.model("Order", orderSchema)
+const Order = mongoose.model("Order", orderSchema)
+export default Order;

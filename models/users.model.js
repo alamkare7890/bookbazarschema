@@ -1,5 +1,6 @@
 import mongoose  from "mongoose";
-
+import express from "express";
+import bcrypt from "bcryptjs";
 const userSchema = new mongoose.Schema({
     name: {
       type: String,
@@ -17,14 +18,30 @@ const userSchema = new mongoose.Schema({
     role:{
       type: String,
       enum: ["USER", "ADMIN", "PUBLISHER"],
+      default: "USER"
     },
     password: {
       type: String,
       require: true,
     },
-    isVarfied: Boolean
+    isVerified: Boolean, 
+    verificationToken: String,
+    passwordResetToken: String,
+    passwordResetExpiry: String
   }, 
-  {timestamps}
+  {timestamps : true}
 )
 
-export const User = mongoose.model("User", userSchema)
+//hook password for hashing
+
+userSchema.pre("save", async function(){
+  if(this.isModified("password")){
+    // hashing
+    const hashedPass = bcrypt.hash(this.password, 10);
+    this.password = hashedPass;
+  }
+});
+
+const User = mongoose.model("User", userSchema);
+
+export default User;

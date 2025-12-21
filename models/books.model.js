@@ -10,6 +10,10 @@ const bookSchema = new mongoose.Schema({
       ref: 'Author',
       required: true
     }, 
+    publishcation: {
+      type: String,
+      require: true
+    },  
     publishedYear: {
       type: Number
     },  
@@ -17,6 +21,9 @@ const bookSchema = new mongoose.Schema({
       type: String,
       enum: ['Fiction', 'Non-Fiction', 'Mystery', 'Fantasy', 'Sci-Fi', 'Romance', 'Other'],
       default: 'Other'
+    },
+    chapters: {
+      type: Number
     },
     pages: {
       type: Number
@@ -26,8 +33,10 @@ const bookSchema = new mongoose.Schema({
       required: true 
     }
   }, 
-  {timestamps}
+  {timestamps: true}
 )
 
 
-export const Book = mongoose.model("Book", bookSchema)
+const Book = mongoose.model("Book", bookSchema);
+
+export default Book;

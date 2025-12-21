@@ -5,7 +5,7 @@ dotenv.config();
 
 
 const db = () => {
-    mongoose.connect(process.env.MONGODB_URL)
+    mongoose.connect(process.env.MONGODB_URL) // connection string
         .then(() => {
             console.log("Database Connected!! 😍");
         })

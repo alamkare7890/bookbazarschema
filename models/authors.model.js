@@ -23,6 +23,8 @@ const authorSchema = new mongoose.Schema({
     ref: 'Book'
   }
 
-}, {timestamps});
+}, {timestamps: true});
 
-export const Author = mongoose.model('Author', authorSchema);
+const Author = mongoose.model('Author', authorSchema);
+
+export default Author;
